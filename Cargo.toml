@@ -5,3 +5,16 @@ edition = "2024"
 
 [dependencies]
 macroquad = { version = "0.4", features = ["audio"] }
+
+
+[package.metadata.android]
+package_name = "com.ctfroot.skygame2d"
+label = "SkyGame2D"
+android_version = 36
+target_sdk_version = 36
+min_sdk_version = 26
+build_targets = ["aarch64-linux-android"]
+assets = "assets"
+
+[package.metadata.android.activity_attributes]
+"android:exported" = "true"
