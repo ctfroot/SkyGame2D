@@ -53,4 +53,3 @@ jobs:
           name: SkyGame2D-Android-APK
           path: target/android-artifacts/release/apk/*.apk
           if-no-files-found: error
-
