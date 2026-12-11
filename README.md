@@ -2,9 +2,9 @@
 
 Rust ve [Macroquad](https://macroquad.rs) ile yazılmış, boss savaşlarına dayalı küçük bir 2D platform oyunu.
 
-> **Not:** Bu proje bir hobi olarak yapıldı ve **şu an geliştirilmiyor.**
+> **Not:** Bu proje bir hobi olarak yapıldı ve **şu an geliştirilmiyor ve düzgün çalışmayabilir. **
 
-## Oyun nasıl bir şey?
+## Oyun nasıl bir şey?0
 
 Bir kahraman seçiyorsun, platformların üzerinde zıplayıp kaçıyorsun ve kılıcınla bossları yenmeye çalışıyorsun. İki bossu da yenersen oyunu kazanıyorsun, canın biterse kaybediyorsun.
 
