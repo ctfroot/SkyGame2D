@@ -1,6 +1,6 @@
 
 
-"📥 Android APK İndir" (https://github.com/ctfroot/SkyGame2D/releases/latest)"
+"📥 Android APK İndir" (https://github.com/ctfroot/SkyGame2D/releases/latest)
 
 # SkyGame2D
 
