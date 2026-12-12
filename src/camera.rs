@@ -22,10 +22,11 @@ impl CameraFollow {
 
     pub fn apply(&self) {
         // Her ekran boyutunda aynı yükseklikte dünya görünür
-        let scale = screen_height() / 600.0;
+        let (w, h) = (screen_width().max(1.0), screen_height().max(1.0));
+        let scale = h / 600.0;
         set_camera(&Camera2D {
             target: vec2(self.x, 350.0),
-            zoom: vec2(2.0 * scale / screen_width(), 2.0 * scale / screen_height()),
+            zoom: vec2(2.0 * scale / w, 2.0 * scale / h),
             ..Default::default()
         });
     }

@@ -2,9 +2,9 @@
 
 Rust ve [Macroquad](https://macroquad.rs) ile yazılmış, boss savaşlarına dayalı küçük bir 2D platform oyunu.
 
-> **Not:** Bu proje bir hobi olarak yapıldı ve **şu an geliştirilmiyor ve düzgün çalışmayabilir. **
+> **Not:** Bu proje bir hobi olarak yapıldı ve **şu an geliştirilmiyor.**
 
-## Oyun nasıl bir şey?0
+## Oyun nasıl bir şey?
 
 Bir kahraman seçiyorsun, platformların üzerinde zıplayıp kaçıyorsun ve kılıcınla bossları yenmeye çalışıyorsun. İki bossu da yenersen oyunu kazanıyorsun, canın biterse kaybediyorsun.
 
@@ -53,7 +53,7 @@ Aşağıdaki komutlar Ubuntu / Debian tabanlı sistemler içindir.
 ```bash
 sudo apt update
 sudo apt install -y git curl build-essential pkg-config \
-    libx11-dev libxi-dev libgl1-mesa-dev libasound2-dev
+    libx11-dev libxi-dev libgl1-mesa-dev
 ```
 
 ### 2. Rust'ı kur
@@ -79,7 +79,14 @@ cargo run --release
 
 ## Müzik ekleme (isteğe bağlı)
 
-`assets/music.ogg` adıyla bir müzik dosyası koyman yeterli. Dosya yoksa oyun sessiz çalışır.
+Müzik varsayılan olarak kapalı derlenir. Açmak için `assets/music.ogg` dosyasını koy, ses kütüphanesini kur ve özellikle çalıştır:
+
+```bash
+sudo apt install -y libasound2-dev
+cargo run --release --features music
+```
+
+Dosya yoksa oyun sessiz çalışır.
 
 ## Proje yapısı
 
@@ -94,7 +101,8 @@ SkyGame2D/
     ├── main.rs          Menü ve oyun döngüsü
     ├── player.rs        Karakterler ve fizik
     ├── boss.rs          Boss davranışları
-    ├── input.rs         Kontroller
+    ├── input.rs         Kontroller (klavye, fare, dokunmatik)
+    ├── audio.rs         İsteğe bağlı müzik
     ├── camera.rs        Kamera takibi
     ├── animation.rs     Karakter animasyonu
     └── world.rs         Platformlar ve arka plan

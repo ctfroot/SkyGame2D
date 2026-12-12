@@ -48,6 +48,11 @@ impl Player {
     }
 
     pub fn update(&mut self, dt: f32, input: &Input, speed: f32, platforms: &[Rect]) {
+        // Dünyadan düşerse platformun üstüne geri döner
+        if self.y > 900.0 {
+            self.y = 300.0;
+            self.velocity_y = 0.0;
+        }
         self.moving = input.dir != 0.0;
         if self.moving {
             self.facing = input.dir;

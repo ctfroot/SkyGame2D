@@ -1,5 +1,10 @@
 use macroquad::prelude::*;
 
+/// Arayüz ölçeği: hem yatay hem dikey ekranlarda sığar
+pub fn ui_scale() -> f32 {
+    (screen_width() / 1280.0).min(screen_height() / 720.0).max(0.1)
+}
+
 #[derive(Default)]
 pub struct Input {
     pub dir: f32,
@@ -17,7 +22,7 @@ fn pointers() -> Vec<Vec2> {
         .map(|t| t.position)
         .collect();
     if is_mouse_button_down(MouseButton::Left) {
-        p.push(mouse_position().into());
+        p.push(Vec2::from(mouse_position()));
     }
     p
 }
@@ -25,20 +30,20 @@ fn pointers() -> Vec<Vec2> {
 /// Sol, sağ, zıpla, saldır butonları
 fn buttons() -> [(Vec2, &'static str); 4] {
     let (w, h) = (screen_width(), screen_height());
-    let s = h / 720.0;
+    let s = ui_scale();
     [
-        (vec2(100.0 * s, h - 100.0 * s), "<"),
-        (vec2(250.0 * s, h - 100.0 * s), ">"),
-        (vec2(w - 250.0 * s, h - 100.0 * s), "ZIPLA"),
-        (vec2(w - 100.0 * s, h - 150.0 * s), "VUR"),
+        (vec2(110.0 * s, h - 100.0 * s), "<"),
+        (vec2(290.0 * s, h - 100.0 * s), ">"),
+        (vec2(w - 290.0 * s, h - 100.0 * s), "ZIPLA"),
+        (vec2(w - 110.0 * s, h - 120.0 * s), "VUR"),
     ]
 }
 
 impl Input {
     pub fn update(&mut self) {
-        let r = 65.0 * screen_height() / 720.0;
+        let reach = 85.0 * ui_scale();
         let points = pointers();
-        let held = buttons().map(|(c, _)| points.iter().any(|p| p.distance(c) < r));
+        let held = buttons().map(|(c, _)| points.iter().any(|p| p.distance(c) < reach));
         let free_click = is_mouse_button_down(MouseButton::Left) && !held.contains(&true);
 
         let left = held[0] || free_click || is_key_down(KeyCode::A) || is_key_down(KeyCode::Left);
@@ -57,11 +62,12 @@ impl Input {
     }
 
     pub fn draw(&self) {
-        let s = screen_height() / 720.0;
+        let s = ui_scale();
         for (c, label) in buttons() {
-            draw_circle(c.x, c.y, 60.0 * s, Color::new(0.0, 0.0, 0.0, 0.35));
-            let size = measure_text(label, None, (28.0 * s) as u16, 1.0);
-            draw_text(label, c.x - size.width / 2.0, c.y + 9.0 * s, 28.0 * s, WHITE);
+            draw_circle(c.x, c.y, 70.0 * s, Color::new(0.0, 0.0, 0.0, 0.35));
+            let size = 30.0 * s;
+            let m = measure_text(label, None, size as u16, 1.0);
+            draw_text(label, c.x - m.width / 2.0, c.y + size / 3.0, size, WHITE);
         }
     }
 }

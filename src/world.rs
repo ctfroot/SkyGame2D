@@ -1,28 +1,19 @@
 use macroquad::prelude::*;
 
-const ARKA_PLAN_YOLU: &str = "assets/background.png";
+// Arka plan görseli programın içine gömülüdür: dosya yolu/paketleme sorunu çıkmaz.
+const BACKGROUND: &[u8] = include_bytes!("../assets/background.png");
 // 0.0 = sabit arka plan, 1.0 = dünya ile aynı hızda
 const PARALLAX: f32 = 0.15;
 
 pub struct World {
     pub platforms: Vec<Rect>,
-    background: Option<Texture2D>,
+    background: Texture2D,
 }
 
 impl World {
-    /// Texture yalnızca burada, bir kez yüklenir.
-    pub async fn new() -> Self {
-        let background = match load_texture(ARKA_PLAN_YOLU).await {
-            Ok(texture) => {
-                texture.set_filter(FilterMode::Linear);
-                Some(texture)
-            }
-            Err(err) => {
-                // Oyun çökmez, düz gökyüzü rengiyle devam eder.
-                error!("Arka plan yuklenemedi ({}): {:?}", ARKA_PLAN_YOLU, err);
-                None
-            }
-        };
+    pub fn new() -> Self {
+        let background = Texture2D::from_file_with_format(BACKGROUND, None);
+        background.set_filter(FilterMode::Linear);
 
         Self {
             platforms: vec![
@@ -40,14 +31,10 @@ impl World {
 
     /// Ekran koordinatlarında çizilir: set_default_camera() sonrasında çağırın.
     pub fn draw_background(&self, camera_x: f32) {
-        let Some(texture) = &self.background else {
-            return;
-        };
-
         let (sw, sh) = (screen_width(), screen_height());
-        // En-boy oranını koruyarak ekranı tamamen kapla
-        let scale = (sw / texture.width()).max(sh / texture.height());
-        let size = vec2(texture.width() * scale, texture.height() * scale);
+        let tex = &self.background;
+        let scale = (sw / tex.width()).max(sh / tex.height());
+        let size = vec2(tex.width() * scale, tex.height() * scale);
 
         // Görsel yatayda kusursuz tekrar eder; en fazla 2 çizim yapılır
         let mut x = -(camera_x * PARALLAX).rem_euclid(size.x);
@@ -55,12 +42,11 @@ impl World {
 
         while x < sw {
             draw_texture_ex(
-                texture,
+                tex,
                 x.floor(),
                 y,
                 WHITE,
                 DrawTextureParams {
-                    // 1 px bindirme, parçalar arasında çizgi oluşmasını önler
                     dest_size: Some(vec2(size.x + 1.0, size.y)),
                     ..Default::default()
                 },
@@ -71,9 +57,9 @@ impl World {
 
     /// Oyun kamerası aktifken çağırın.
     pub fn draw(&self) {
-        for platform in &self.platforms {
-            draw_rectangle(platform.x, platform.y, platform.w, platform.h, BROWN);
-            draw_rectangle(platform.x, platform.y, platform.w, 8.0, GREEN);
+        for p in &self.platforms {
+            draw_rectangle(p.x, p.y, p.w, p.h, BROWN);
+            draw_rectangle(p.x, p.y, p.w, 8.0, GREEN);
         }
     }
 }

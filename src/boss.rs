@@ -32,7 +32,7 @@ impl Boss {
         // Canı yarıya inince öfkelenir
         let rage = if self.hp * 2 < self.max_hp { 1.5 } else { 1.0 };
         let dir = (player.x - self.x - SIZE / 2.0).signum();
-        self.x += dir * 75.0 * rage * dt;
+        self.x = (self.x + dir * 75.0 * rage * dt).clamp(0.0, 2000.0);
         self.vy += 900.0 * dt;
         self.y = (self.y + self.vy * dt).min(GROUND);
         self.flash = (self.flash - dt).max(0.0);
